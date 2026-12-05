@@ -70,8 +70,8 @@ Sheru-Link-Verification/
 Clone the repository:
 
 ```bash
-git clone YOUR_REPOSITORY_URL
-cd Sheru-Link-Verification
+git clone https://github.com/MR-SHERA-H4CK3RS/GOD-Verifier-V2.git
+cd GOD-Verifier-V2
 ```
 
 Install dependencies:
