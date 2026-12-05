@@ -166,15 +166,17 @@ def inspect_url(url):
     }
 
 
+
 def inspect_dns(hostname):
 
     result = {}
-    resolver = dns.resolver.Resolver()
+
+    resolver = dns.resolver.Resolver(configure=False)
+    resolver.nameservers = ["1.1.1.1", "8.8.8.8"]
     resolver.timeout = 3
     resolver.lifetime = REQUEST_TIMEOUT
 
     for record_type in ["A", "AAAA", "MX", "NS", "TXT"]:
-
         try:
             answers = resolver.resolve(hostname, record_type)
 
@@ -182,10 +184,12 @@ def inspect_dns(hostname):
                 answer.to_text() for answer in answers
             ]
 
-        except Exception:
+        except Exception as error:
             result[record_type] = []
+            result[f"{record_type}_error"] = str(error)
 
     return result
+
 
 
 def inspect_ssl(hostname, port=443):
