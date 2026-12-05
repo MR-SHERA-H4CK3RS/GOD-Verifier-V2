@@ -1,0 +1,8 @@
+
+openai
+requests
+rich
+dnspython
+tldextract
+python-whois
+idna
