@@ -1,5 +1,4 @@
 
-openai
 requests
 rich
 dnspython
